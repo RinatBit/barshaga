@@ -1,0 +1,18 @@
+This directory contains the independent browser speech worker and the
+unmodified browser runtime from @spelling-creator/spellophone 0.2.1.
+The worker exchanges plain text and PCM audio through Web Worker messages.
+
+Spellophone and eSpeak NG are licensed under GPL-3.0-or-later. See LICENSE.
+The worker entry point is provided in worker.js.
+
+Spellophone source for this release
+https://github.com/Spelling-Creator/spellophone/tree/v0.2.1
+
+Release and source downloads
+https://github.com/Spelling-Creator/spellophone/releases/tag/v0.2.1
+
+Build instructions
+https://spellophone.spellingcreator.org/project/building
+
+eSpeak NG 1.52.0 source and notices
+https://github.com/espeak-ng/espeak-ng/tree/1.52.0
