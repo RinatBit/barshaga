@@ -1,0 +1,11 @@
+{
+  "name": "barshaga",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "npx wrangler@4.168.0 dev",
+    "deploy": "npx wrangler@4.168.0 deploy"
+  }
+}
