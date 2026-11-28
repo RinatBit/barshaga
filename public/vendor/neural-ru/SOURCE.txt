@@ -1,0 +1,23 @@
+Russian speech model
+Piper Dmitri Medium, published by Rhasspy and maintained by the Open Home
+Foundation. The model card contains training details and defaults.
+https://huggingface.co/rhasspy/piper-voices/tree/0ca208afc2a2ee102b1e961e72e0a7e4907be3d0/ru/ru_RU/dmitri/medium
+
+Original ONNX SHA-256
+9ed9941bac7373f2ec1be36627e0e71a349a59ca5522d4363fd50701db05193a
+
+Original ONNX JSON configuration SHA-256
+c3741c9c1558fc38e902fd80d39155c32a7d019d7d17e3a43eac66b7bd3fbe09
+
+Barshaga quantizes large weights to per-channel INT8. The browser restores
+the weights to float for inference. The original configuration is preserved.
+
+Quantized ONNX SHA-256 (16,650,165 bytes)
+fee1c358185b901482d1453dc30e9eb7b65d31b5785f80eb5a517572c17af0bc
+
+Run this command with the two pinned upstream files.
+python scripts/prepare-russian-voice.py ru_RU-dmitri-medium.onnx ru_RU-dmitri-medium.onnx.json public/vendor/neural-ru/piper-v1
+
+The Russian model uses the shared ONNX Runtime Web assets under
+../neural-kk/ort and Spellophone eSpeak NG assets under ../speech.
+See LICENSE.txt for the voice and training data attributions.

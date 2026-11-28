@@ -1,0 +1,22 @@
+Piper Dmitri Medium attribution
+
+The Rhasspy Piper voice collection has MIT repository metadata. The Open Home
+Foundation documents the license terms for the recordings and training base of
+each voice.
+https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md
+https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md
+
+The Russian Dmitri recordings were collected by Nabu Casa for Home Assistant's
+Year of Voice and released under Creative Commons CC0 1.0 Universal.
+https://github.com/OHF-Voice/voice-datasets
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Dmitri Medium was fine-tuned from Piper's en_US-hifi_tts_92-medium base.
+The base was trained on Cori Samuel (reader 92) of the Hi-Fi Multi-Speaker
+English TTS Dataset, copyright NVIDIA Corporation, licensed under Creative
+Commons Attribution 4.0 International.
+https://www.openslr.org/109/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Barshaga quantized the released Dmitri Medium model for browser distribution.
+The release and checksums are listed in SOURCE.txt.
