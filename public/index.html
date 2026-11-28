@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Баршаға мүгедектігі бар адамдарға скан, фото және PDF-тегі мәтінді оқуға және тыңдауға көмектеседі.">
+  <meta name="theme-color" content="#edf3fc">
+  <title>Баршаға — цифрлық қолжетімділікке арналған ЖИ</title>
+  <link rel="icon" type="image/png" href="/media/reader-icon.png">
+  <link rel="preload" href="/media/Onest.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" type="module"></script>
+  <script src="/document.js" type="module"></script>
+  <script src="/transcript.js" type="module"></script>
+</head>
+<body id="top">
+  <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-scan" viewBox="0 0 24 24">
+      <path d="M4 9V6a2 2 0 0 1 2-2h3m6 0h3a2 2 0 0 1 2 2v3m0 6v3a2 2 0 0 1-2 2h-3m-6 0H6a2 2 0 0 1-2-2v-3M8 9h8m-8 3h8m-8 3h5"/>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <path d="M4 7h9m4 0h3M4 12h3m4 0h9m-16 5h11m4 0h1"/>
+      <circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>
+    </symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24">
+      <path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9Zm0 0v6h6M9 13h6m-6 4h6"/>
+    </symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24">
+      <path d="M12 15V4m-4 4 4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+    </symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <path d="M8 5 6 8H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2l-2-3Z"/>
+      <circle cx="12" cy="13.5" r="3.5"/>
+    </symbol>
+    <symbol id="icon-wave" viewBox="0 0 24 24">
+      <path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/>
+    </symbol>
+    <symbol id="icon-microphone" viewBox="0 0 24 24">
+      <rect x="9" y="3" width="6" height="12" rx="3"/>
+      <path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6"/>
+    </symbol>
+    <symbol id="icon-text" viewBox="0 0 24 24">
+      <path d="M5 6h14M5 10h10m-10 4h14M5 18h8"/>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="icon-speaker" viewBox="0 0 24 24">
+      <path d="M11 5 6 9H3v6h3l5 4Zm4 4a4.3 4.3 0 0 1 0 6m2.7-8.7a8 8 0 0 1 0 11.4"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="icon-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M12 4v11m-4-4 4 4 4-4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 3 5 6v5c0 4.3 3 7.8 7 10 4-2.2 7-5.7 7-10V6Zm-3 9 2 2 4-4"/>
+    </symbol>
+  </svg>
+  <a class="skip-link" href="#main" data-i18n="skip">Негізгі мазмұнға өту</a>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="#top" lang="kk">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-scan"></use></svg></span>
+        <span>Баршаға</span>
+      </a>
+      <div class="header-controls">
+        <div class="language-switch" role="group" aria-label="Сайт тілі" data-i18n-label="siteLanguage">
+          <button type="button" lang="kk" data-locale="kk" aria-label="Қазақша" aria-pressed="true">Қаз</button>
+          <button type="button" lang="ru" data-locale="ru" aria-label="Русский" aria-pressed="false">Рус</button>
+        </div>
+        <details class="access-menu" id="access-menu">
+          <summary aria-label="Қолжетімділік" data-i18n-label="access"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-settings"></use></svg><span data-i18n="access">Қолжетімділік</span></summary>
+          <div class="access-panel">
+            <label for="type-size" data-i18n="textSize">Мәтін өлшемі</label>
+            <select id="type-size">
+              <option value="standard" data-i18n="normal">Қалыпты · 100%</option>
+              <option value="large" data-i18n="large">Үлкен · 120%</option>
+              <option value="larger" data-i18n="larger">Өте үлкен · 140%</option>
+            </select>
+            <label class="check-label">
+              <input type="checkbox" id="contrast">
+              <span data-i18n="contrast">Жоғары контраст</span>
+            </label>
+            <label for="kazakh-voice" data-i18n="kazakhVoice">Қазақша дауыс</label>
+            <select id="kazakh-voice">
+              <option value="raya" lang="kk">Рая</option>
+              <option value="iseke" lang="kk">Ісеке</option>
+            </select>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shell page" tabindex="-1">
+    <section id="documents" aria-labelledby="documents-title">
+      <div class="intro">
+        <h1 id="documents-title" data-i18n="heroTitle">Құжатты оқу және тыңдау</h1>
+        <p data-i18n="heroCopy">Мүгедектігі бар адамдарға арналған. PDF не фото қосыңыз. ЖИ мәтінді жеңілдетеді.</p>
+      </div>
+
+      <form id="document-form" novalidate>
+        <div class="upload-panel">
+          <div class="upload-row">
+            <span class="file-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-file"></use></svg></span>
+            <div class="file-info">
+              <p id="doc-file-name" class="file-name">Құжат немесе сурет</p>
+              <p id="doc-file-types" class="hint">PDF, JPG, PNG, WebP <span class="file-limit" data-i18n="fileLimit">· 20 МБ-қа дейін</span></p>
+            </div>
+            <input id="doc-file" type="file" hidden
+              accept="application/pdf,image/jpeg,image/png,image/webp,.pdf,.jpg,.jpeg,.png,.webp">
+            <input id="doc-camera-file" type="file" accept="image/*" capture="environment" hidden>
+            <div class="upload-actions">
+              <button class="button button-primary" id="doc-pick" type="button" disabled
+                aria-describedby="doc-file-types doc-local">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-upload"></use></svg><span class="button-label" data-i18n="chooseFile">Файл таңдау</span>
+              </button>
+              <button class="button button-quiet" id="doc-camera" type="button" disabled aria-describedby="doc-local">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-camera"></use></svg><span data-i18n="camera">Суретке түсіру</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="doc-fields" id="doc-fields" hidden>
+            <div>
+              <label for="doc-language" data-i18n="documentLanguage">Құжат тілі</label>
+              <select id="doc-language">
+                <option value="auto" data-i18n="autoLanguage">Автоматты анықтау</option>
+                <option value="kk" data-i18n="kazakh">Қазақша</option>
+                <option value="ru" data-i18n="russian">Орысша</option>
+                <option value="en" data-i18n="english">Ағылшынша</option>
+              </select>
+            </div>
+            <div id="doc-pagination" hidden>
+              <label for="doc-page" data-i18n="pdfPage">PDF беті</label>
+              <div class="doc-page-row">
+                <input id="doc-page" type="number" min="1" step="1" value="1" aria-describedby="doc-page-count">
+                <span class="hint" id="doc-page-count"></span>
+              </div>
+            </div>
+            <button class="button button-quiet" id="doc-read" type="submit" hidden data-i18n="retryOcr">Қайта тану</button>
+          </div>
+          <p class="form-error" id="doc-error" role="alert" hidden></p>
+          <noscript><p>Мәтінді тану үшін браузерде JavaScript қосулы болуы керек.</p></noscript>
+        </div>
+        <div class="upload-meta">
+          <p class="hint privacy-note" id="doc-local"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-shield"></use></svg><span data-i18n="local">Файл құрылғыда қалады. ЖИ-ге танылған мәтін жіберіледі.</span></p>
+          <button class="text-button" id="doc-example" type="button" disabled data-i18n="examplePdf">PDF мысалын ашу</button>
+        </div>
+      </form>
+
+      <section class="reading-panel" id="doc-result" aria-labelledby="doc-result-title" data-state="empty" hidden>
+        <div class="reading-head">
+          <div>
+            <h2 id="doc-result-title" tabindex="-1" data-i18n="readingTitle">Мәтін жеңіл тілмен</h2>
+            <p class="hint" id="doc-result-page" hidden></p>
+          </div>
+          <div class="result-actions doc-actions" id="doc-controls" hidden>
+            <button class="button button-primary" type="button" id="doc-listen">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-speaker"></use></svg><span class="button-label" data-i18n="listen">Тыңдау</span>
+            </button>
+            <button class="button button-quiet" type="button" id="doc-copy"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-copy"></use></svg><span data-i18n="copy">Көшіру</span></button>
+            <button class="button button-quiet" type="button" id="doc-download"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-download"></use></svg><span data-i18n="save">TXT жүктеу</span></button>
+          </div>
+        </div>
+        <div class="audio-feedback">
+          <span class="playback-meter" aria-hidden="true"><span></span><span></span><span></span></span>
+          <p class="action-message" id="doc-action-message" role="status"></p>
+        </div>
+        <div id="doc-result-body">
+          <span class="scan-mark" aria-hidden="true"><svg class="icon" focusable="false"><use href="#icon-file"></use></svg></span>
+          <p id="doc-result-message" class="reading-status"></p>
+          <p id="doc-unclear" class="form-error" hidden data-i18n="unclear">Кей сөздер анық танылмады. Анығырақ сканмен қайта көріңіз.</p>
+          <button class="text-button" id="doc-retry-ai" type="button" hidden data-i18n="docRetryAI">Қайта жеңілдету</button>
+          <div id="doc-text" class="result-text" hidden></div>
+        </div>
+        <details class="doc-preview doc-original" id="doc-original" hidden>
+          <summary data-i18n="originalText">Бастапқы мәтін</summary>
+          <div id="doc-original-text" class="result-text"></div>
+          <button class="text-button" id="doc-copy-original" type="button" data-i18n="copyOriginal">Бастапқы мәтінді көшіру</button>
+          <details class="doc-preview" id="doc-preview">
+            <summary data-i18n="originalPage">Түпнұсқа бетті көру</summary>
+            <figure><canvas id="doc-canvas" role="img" aria-label="Құжат бетінің кескіні" data-i18n-label="pageImage"></canvas></figure>
+          </details>
+        </details>
+      </section>
+      <p id="doc-status" class="visually-hidden" role="status"></p>
+      <dialog id="camera-dialog" class="camera-dialog" aria-labelledby="camera-title" aria-describedby="camera-status">
+        <h2 id="camera-title" data-i18n="capturePhoto">Құжатты суретке түсіру</h2>
+        <p class="hint" id="camera-status" role="status"></p>
+        <video id="camera-preview" autoplay muted playsinline aria-hidden="true" hidden></video>
+        <div class="result-actions">
+          <button class="button button-primary" id="camera-take" type="button" disabled>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-camera"></use></svg><span data-i18n="takePhoto">Суретке түсіру</span>
+          </button>
+          <button class="button button-primary" id="camera-fallback" type="button" hidden data-i18n="choosePhoto">Сурет таңдау</button>
+          <button class="button button-quiet" id="camera-close" type="button" autofocus data-i18n="close">Жабу</button>
+        </div>
+      </dialog>
+    </section>
+
+    <section class="help-tools" aria-labelledby="help-title">
+      <h2 class="visually-hidden" id="help-title" data-i18n="moreTools">Қосымша құралдар</h2>
+      <details class="help-tool" id="transcript">
+        <summary class="tool-summary">
+          <span class="tool-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-wave"></use></svg></span>
+          <span class="tool-title" data-i18n="transcriptTool">Сөйлеуді мәтінге айналдыру</span>
+          <svg class="icon tool-chevron" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg>
+        </summary>
+        <div class="transcript-panel" id="transcript-panel" data-state="idle">
+          <div class="transcript-settings">
+            <div>
+              <label for="transcript-language" data-i18n="audioLanguage">Сөйлеу тілі</label>
+              <select id="transcript-language">
+                <option value="kk" data-i18n="kazakh">Қазақша</option>
+                <option value="ru" data-i18n="russian">Орысша</option>
+              </select>
+            </div>
+            <button class="button button-primary record-button" id="transcript-record" type="button" aria-describedby="transcript-privacy" disabled>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-microphone"></use></svg>
+              <span class="button-label" data-i18n="recordStart">Жазуды бастау</span>
+            </button>
+          </div>
+          <p class="hint transcript-privacy" id="transcript-privacy" data-i18n="transcriptPrivacy">2 минутқа дейін. Жазба серверде өңделеді.</p>
+          <div class="recording-feedback">
+            <span class="recording-clock" id="transcript-clock" aria-hidden="true" hidden>0:00</span>
+            <p id="transcript-status" class="action-message" role="status"></p>
+            <button class="text-button" id="transcript-cancel" type="button" hidden data-i18n="cancel">Болдырмау</button>
+          </div>
+          <p id="transcript-error" class="form-error" role="alert" hidden></p>
+          <section class="transcript-result" id="transcript-result" aria-labelledby="transcript-title" hidden>
+            <h3 class="pane-title" id="transcript-title" tabindex="-1" data-i18n="transcriptTitle">Аудиодан танылған мәтін</h3>
+            <div class="result-text" id="transcript-text"></div>
+            <div class="result-actions">
+              <button class="button button-quiet" id="transcript-copy" type="button" data-i18n="copy">Көшіру</button>
+            </div>
+            <p id="transcript-feedback" class="action-message" role="status"></p>
+          </section>
+        </div>
+      </details>
+      <details class="help-tool" id="assistant">
+        <summary class="tool-summary">
+          <span class="tool-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-text"></use></svg></span>
+          <span class="tool-title" data-i18n="simplifyTool">Мәтінді жеңілдету</span>
+          <svg class="icon tool-chevron" aria-hidden="true" focusable="false"><use href="#icon-chevron"></use></svg>
+        </summary>
+        <div class="workbench">
+          <form class="editor" id="rewrite-form" novalidate>
+            <div class="pane-heading">
+              <label class="pane-title" for="source-text" data-i18n="sourceText">Түпнұсқа мәтін</label>
+              <button class="text-button" type="button" data-example id="example-button" data-i18n="putExample">Мысал енгізу</button>
+            </div>
+            <textarea id="source-text" name="text" rows="6" maxlength="2200" required
+              spellcheck="false" autocomplete="off" aria-describedby="privacy length-limit"
+              placeholder="Мәтінді осында енгізіңіз немесе көшіріп қойыңыз." data-i18n-placeholder="pasteText"></textarea>
+            <div class="editor-meta">
+              <p id="privacy" data-i18n="rewritePrivacy">Мәтін серверде өңделеді. Жеке дерек енгізбеңіз.</p>
+              <p id="length-limit" class="visually-hidden" data-i18n="lengthLimit">Мәтін ұзындығы 2200 таңбадан аспауы керек.</p>
+              <span class="counter" id="counter" aria-hidden="true">0 / 2200</span>
+            </div>
+            <p class="form-error" id="input-error" role="alert" hidden></p>
+            <fieldset id="mode-picker">
+              <legend data-i18n="mode">Өңдеу түрі</legend>
+              <div class="mode-options">
+                <label class="mode">
+                  <input type="radio" name="mode" value="simplify" checked>
+                  <span data-i18n="plain">Жеңіл тіл</span>
+                </label>
+                <label class="mode">
+                  <input type="radio" name="mode" value="summary">
+                  <span data-i18n="summary">Қысқаша түйін</span>
+                </label>
+              </div>
+            </fieldset>
+            <div class="editor-actions">
+              <button class="button button-dark" id="rewrite-button" type="submit" data-i18n="rewrite">Өңдеу</button>
+              <button class="text-button" id="clear-button" type="button" hidden data-i18n="clear">Тазарту</button>
+            </div>
+            <noscript><p>Мәтінді өңдеу үшін браузерде JavaScript қосулы болуы керек.</p></noscript>
+          </form>
+
+          <section class="result" id="result" aria-labelledby="result-title" data-state="empty" hidden>
+            <div class="pane-heading">
+              <h3 class="pane-title" id="result-title" tabindex="-1" data-i18n="rewritten">Өңделген мәтін</h3>
+            </div>
+            <div class="result-body" id="result-body">
+              <div class="result-placeholder" id="result-placeholder">
+                <p id="result-message"></p>
+              </div>
+              <div id="result-text" class="result-text" hidden></div>
+            </div>
+            <div class="result-controls" id="result-controls" hidden>
+              <p class="result-note" data-i18n="rewriteVerify">Күндерді, сандарды және маңызды шарттарды түпнұсқамен салыстырыңыз.</p>
+              <div class="result-actions">
+                <button class="button button-quiet" id="copy-button" type="button" data-i18n="copy">Көшіру</button>
+                <button class="button button-quiet" id="speak-button" type="button">
+                  <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-speaker"></use></svg><span class="button-label" data-i18n="listen">Тыңдау</span>
+                </button>
+              </div>
+              <p id="action-message" class="action-message" role="status"></p>
+            </div>
+          </section>
+        </div>
+        <p id="request-status" class="visually-hidden" role="status"></p>
+      </details>
+    </section>
+
+  </main>
+</body>
+</html>
