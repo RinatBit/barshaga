@@ -1,0 +1,46 @@
+Primary Kazakh speech model: Piper ISSAI (high), published by Rhasspy.
+Voices supplied in the app: Raya (speaker 3) and Iseke (speaker 1).
+Russian voice provenance and licenses: /vendor/neural-ru/SOURCE.txt.
+Pinned model card and configuration:
+https://huggingface.co/rhasspy/piper-voices/tree/2f8dbe0bb0dde986411632bf014a13cdbe6596e7/kk/kk_KZ/issai/high
+The Piper voices repository lists the MIT license:
+https://huggingface.co/rhasspy/piper-voices
+Piper copyright notice and MIT license: LICENSE-PIPER.txt.
+Training data: ISSAI, Nazarbayev University (KazakhTTS and KazakhTTS2).
+https://github.com/IS2AI/Kazakh_TTS
+S. Mussakhojayeva, A. Janaliyeva, A. Mirzakhmetov, Y. Khassanov, and H. A. Varol,
+KazakhTTS: An Open-Source Kazakh Text-to-Speech Synthesis Dataset (2021).
+https://doi.org/10.21437/Interspeech.2021-2124
+Creative Commons Attribution 4.0 International:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Original Piper ONNX SHA-256:
+4dee767c893e8535da821447d12cb030e3569e11254c14030a1da5d8b2222c16
+Barshaga quantizes the large weights and splits the graph into piper-v1/
+parts. Combined quantized model SHA-256:
+f0575603ab7c5db1d5a229ab6d5bc163415027fe59ae8961dce72c680f301d45
+Reproduce with scripts/prepare-kazakh-voice.py --piper.
+
+Fallback Kazakh speech model: Meta AI, Massively Multilingual Speech (MMS), Kazakh VITS.
+Model card: https://huggingface.co/facebook/mms-tts-kaz
+Research: https://arxiv.org/abs/2305.13516
+License: Creative Commons Attribution-NonCommercial 4.0 International.
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+This educational project uses the ONNX export published by willwade:
+https://huggingface.co/willwade/mms-tts-multilingual-models-onnx/tree/4f49fc254f11ddb0e35fbf25b6e48b04463a6779/kaz
+Original model.onnx SHA-256:
+14702a9ab4aa873164e0d0ac54addc980c575fecd090bb1e1bf8b9b02abfb136
+
+For browser delivery, Barshaga stores large weights as per-channel INT8 values
+and restores them to float at inference. The unused diagnostics output is
+removed and the model is split into static files under v1/. The vocabulary
+is unchanged. See scripts/prepare-kazakh-voice.py.
+The browser frontend inserts blank ID 0, as specified by MMS inference:
+https://github.com/facebookresearch/fairseq/blob/main/examples/mms/tts/infer.py
+
+Runtime: ONNX Runtime Web 1.23.2, copyright Microsoft Corporation.
+https://www.npmjs.com/package/onnxruntime-web/v/1.23.2
+MIT license in ort/LICENSE. See ort/ThirdPartyNotices.txt.
+
+Local fallback and Russian/English speech: ../speech/SOURCE.txt
