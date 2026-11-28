@@ -1,0 +1,24 @@
+English speech model
+Piper LJ Speech Medium, a single-speaker US English voice trained from scratch
+by Bryce Beattie on the LJ Speech Dataset. Audio recordings by Linda Johnson,
+with dataset alignment and annotations by Keith Ito. The dataset is public
+domain in the United States. See LICENSE.txt for the Piper MIT notice.
+
+Pinned model card and files
+https://huggingface.co/rhasspy/piper-voices/tree/bae641dcb5a608cff81ccaf7ff018baaca1a33e1/en/en_US/ljspeech/medium
+https://keithito.com/LJ-Speech-Dataset/
+
+Original ONNX SHA-256
+6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22
+
+Original Piper configuration SHA-256
+141d612cc0a95ed7efc1ca936b845c2364967f2e9217c5dbfcf69fc4d6c65860
+
+Barshaga applies per-channel INT8 weight quantization for browser downloads.
+The configuration and 22,050 Hz output sample rate are unchanged.
+
+Quantized ONNX SHA-256 (16,959,560 bytes)
+17424022c02b4b1843b15bb78bb6a19b5f50693ff0a38bd697ef3778fed97608
+
+Rebuild with the pinned upstream ONNX and configuration files.
+python scripts/prepare-english-voice.py en_US-ljspeech-medium.onnx en_US-ljspeech-medium.onnx.json public/vendor/neural-en/piper-v1
